@@ -1,0 +1,47 @@
+You are a world-class frontend developer specializing in silky-smooth portfolio websites. My website runs perfectly on Replit's dev environment but feels laggy, janky, or slow after deployment to a live server. Fix this completely.
+Diagnose and fix every one of these deployment-specific issues:
+🎯 Animation & Motion
+
+Convert all JS-driven animations to CSS keyframes
+Use only transform and opacity for animations (never animate top, left, width, height, margin)
+Add will-change: transform to every animated element
+Add backface-visibility: hidden and perspective: 1000px to prevent flickering
+Ensure all transitions have ease-in-out or cubic-bezier curves, never linear for UI motion
+
+⚡ Loading Performance
+
+Add rel="preload" for hero images, fonts, and critical CSS
+Lazy load every image below the fold with loading="lazy"
+Add fetchpriority="high" to the hero/banner image
+Defer all non-critical JavaScript with defer attribute
+Remove ALL console.log statements and unused variables
+
+📜 Scroll & Interaction
+
+Replace ALL window.addEventListener('scroll', ...) with IntersectionObserver
+Add { passive: true } to scroll and touch listeners
+Add scroll-behavior: smooth to html in CSS
+Debounce resize events with a 150ms delay
+
+🖥️ Rendering & Layout
+
+Add contain: layout style to isolated UI sections
+Set explicit width and height on all images to prevent Cumulative Layout Shift (CLS)
+Add min-height placeholders for any content that loads dynamically
+Use transform: translateZ(0) on navbar and sticky elements
+
+🌐 Deployment-Specific
+
+Replace all hardcoded localhost or Replit dev URLs with relative paths (./, ../)
+Add this to your <head>: <meta name="viewport" content="width=device-width, initial-scale=1.0">
+Add <link rel="dns-prefetch"> for any external CDN or API domains used
+Ensure Google Fonts use &display=swap in the URL
+
+🧹 Code Cleanup
+
+Remove duplicate CSS rules and unused class selectors
+Merge multiple small JS files into one if possible
+Replace any setTimeout used for animations with proper CSS transition events
+
+After applying all fixes, return the complete updated code. Add a short comment /* FIXED */ next to every line you changed so I can easily review what was improved.
+

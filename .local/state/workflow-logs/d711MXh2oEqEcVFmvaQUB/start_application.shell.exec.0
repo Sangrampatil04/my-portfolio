@@ -1,0 +1,8 @@
+[1G[0K⠙[1G[0K
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+[1G[0K⠙[1G[0K4:01:45 AM [express] serving on port 5000
+4:31:49 AM [express] GET /api/projects 200 in 15ms :: [{"id":1,"title":"Medical Shop Management","description":"A comprehensive management system for medical shops to track inventory, sales, and billing.","technologies":["Python","SQL","Tkinter"],"link":"#"},{"id":2,"title":"Task Manager","description":"A productivity application for managing daily tasks and schedules.","technologies":["React","Node.js","PostgreSQL"],"link":"#"}]
+4:31:55 AM [express] GET /api/skills 200 in 2ms :: [{"id":3,"category":"Cyber Security","items":["Kali Linux","Wireshark","Burp Suite","Nmap"]},{"id":1,"category":"Full Stack Python Developer","items":["Python","HTML","CSS","SQL","React JS","Basic ML"]},{"id":2,"category":"Data Analysis","items":["Tableau","Excel","Power BI","SQL","Python","basic ML"]}]
+4:32:13 AM [express] GET /api/certificates 200 in 10ms :: [{"id":1,"title":"Certificate 1","imageUrl":"/assets/certificates/cert1.png"},{"id":2,"title":"Certificate 2","imageUrl":"/assets/certificates/cert2.png"},{"id":3,"title":"Certificate 3","imageUrl":"/assets/certificates/cert3.png"},{"id":4,"title":"Certificate 4","imageUrl":"/assets/certificates/cert4.png"}]

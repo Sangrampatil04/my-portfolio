@@ -1,0 +1,26 @@
+﻿client/src/components/CustomCursor.tsx(28,23): error TS2345: Argument of type 'MotionValue<unknown>' is not assignable to parameter of type 'number | MotionValue<number> | MotionValue<string>'.
+  Type 'MotionValue<unknown>' is not assignable to type 'MotionValue<number>'.
+    Types of property 'onChange' are incompatible.
+      Type '(subscription: Subscriber<unknown>) => () => void' is not assignable to type '(subscription: Subscriber<number>) => () => void'.
+        Types of parameters 'subscription' and 'subscription' are incompatible.
+          Types of parameters 'v' and 'v' are incompatible.
+            Type 'unknown' is not assignable to type 'number'.
+client/src/components/CustomCursor.tsx(29,23): error TS2345: Argument of type 'MotionValue<unknown>' is not assignable to parameter of type 'number | MotionValue<number> | MotionValue<string>'.
+  Type 'MotionValue<unknown>' is not assignable to type 'MotionValue<number>'.
+    Types of property 'onChange' are incompatible.
+      Type '(subscription: Subscriber<unknown>) => () => void' is not assignable to type '(subscription: Subscriber<number>) => () => void'.
+        Types of parameters 'subscription' and 'subscription' are incompatible.
+          Types of parameters 'v' and 'v' are incompatible.
+            Type 'unknown' is not assignable to type 'number'.
+client/src/components/CustomCursor.tsx(175,11): error TS2322: Type 'MotionValue<number>' is not assignable to type 'MotionValue<unknown>'.
+  Types of property 'updateAndNotify' are incompatible.
+    Type '(v: number, render?: boolean | undefined) => void' is not assignable to type '(v: unknown, render?: boolean | undefined) => void'.
+      Types of parameters 'v' and 'v' are incompatible.
+        Type 'unknown' is not assignable to type 'number'.
+client/src/components/CustomCursor.tsx(176,11): error TS2322: Type 'MotionValue<number>' is not assignable to type 'MotionValue<unknown>'.
+  Types of property 'updateAndNotify' are incompatible.
+    Type '(v: number, render?: boolean | undefined) => void' is not assignable to type '(v: unknown, render?: boolean | undefined) => void'.
+      Types of parameters 'v' and 'v' are incompatible.
+        Type 'unknown' is not assignable to type 'number'.
+client/src/hooks/use-portfolio.ts(2,20): error TS2305: Module '"@shared/routes"' has no exported member 'InsertMessage'.
+shared/routes.ts(51,30): error TS2552: Cannot find name 'messages'. Did you mean 'onmessage'?

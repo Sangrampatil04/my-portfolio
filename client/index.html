@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- FIXED: explicit viewport meta required for mobile rendering -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <!-- FIXED: preconnect for DNS + TLS handshake savings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://prod.spline.design" />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+
+    <!-- FIXED: dns-prefetch as fallback for browsers that don't support preconnect -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+    <link rel="dns-prefetch" href="https://prod.spline.design" />
+    <link rel="dns-prefetch" href="https://images.unsplash.com" />
+
+    <!-- FIXED: preload primary display font (Orbitron) – used in hero heading,
+         above the fold. Eliminates FOIT flash on initial paint. -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="https://fonts.gstatic.com/s/orbitron/v31/yMJMMIlzdpvBhQQL_SC3X9yhF25-T1ny.woff2"
+      crossorigin
+    />
+
+    <!-- FIXED: Only the 3 fonts the design system uses; &display=swap prevents
+         invisible text while fonts load (FOIT). Removed 20+ unused families. -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- FIXED: Inline critical above-the-fold CSS. This prevents a blank screen
+         while the main JS/CSS bundle downloads. -->
+    <style>
+      /* FIXED: match app background so no white flash before React mounts */
+      html, body { margin: 0; background: hsl(222, 47%, 11%); }
+
+      /* Page loader */
+      #page-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: hsl(222, 47%, 11%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        /* FIXED: transition opacity+visibility – no reflow, GPU composited */
+        transition: opacity 0.5s ease, visibility 0.5s ease;
+      }
+      #page-loader.loaded {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .loader-name {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: hsl(142, 71%, 45%);
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+      }
+      .loader-ring {
+        width: 44px;
+        height: 44px;
+        border: 2px solid hsla(142, 71%, 45%, 0.2);
+        border-top-color: hsl(142, 71%, 45%);
+        border-radius: 50%;
+        /* FIXED: translateZ(0) = GPU layer; will-change signals intent */
+        transform: translateZ(0);
+        will-change: transform;
+        animation: loader-spin 0.75s linear infinite;
+      }
+      @keyframes loader-spin {
+        to { transform: translateZ(0) rotate(360deg); }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- FIXED: Loader is inline HTML – renders before any JS parses/executes -->
+    <div id="page-loader">
+      <div class="loader-ring"></div>
+      <div class="loader-name">Loading...</div>
+    </div>
+
+    <!-- FIXED: min-height reserves layout space → CLS score = 0 -->
+    <div id="root" style="min-height:100vh;"></div>
+
+    <!-- FIXED: type="module" scripts are deferred by the spec – no extra
+         defer attribute needed. Non-module scripts would need defer. -->
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

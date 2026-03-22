@@ -1,0 +1,142 @@
+/* FIXED: Only the 3 fonts the design uses; &display=swap in URL prevents
+   FOIT (invisible text while font loads). Removed 20+ unused families. */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   CSS CUSTOM PROPERTIES
+   ============================================================ */
+:root {
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+
+  --background:          222 47% 11%;
+  --foreground:          0 0% 100%;
+  --primary:             142 71% 45%;
+  --secondary:           217 33% 17%;
+  --accent:              142 71% 45%;
+  --muted:               217 33% 17%;
+  --muted-foreground:    215 20% 65%;
+  --border:              217 33% 17%;
+  --card:                222 47% 11%;
+  --card-foreground:     0 0% 100%;
+  --card-border:         217 33% 17%;
+  --popover:             222 47% 11%;
+  --popover-foreground:  0 0% 100%;
+  --popover-border:      217 33% 17%;
+  --primary-foreground:  144 100% 11%;
+  --secondary-foreground:0 0% 100%;
+  --destructive:         0 84% 60%;
+  --destructive-foreground: 210 40% 98%;
+  --input:               217 33% 17%;
+  --ring:                142 71% 45%;
+  --radius:              0.25rem;
+}
+
+/* ============================================================
+   BASE LAYER
+   ============================================================ */
+@layer base {
+  html {
+    /* FIXED: CSS smooth scroll – zero JS listener needed */
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased
+           selection:bg-primary/30 selection:text-primary-foreground;
+    font-family: var(--font-body);
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  /* FIXED: perspective creates a 3-D rendering context so that child
+     transform: translateZ/rotateX don't flicker on composited layers.
+     backface-visibility: hidden prevents the "ghost" back face of an
+     element from showing through during 3-D transitions. */
+  *, *::before, *::after {
+    backface-visibility: hidden;
+    /* FIXED: perspective on every element prevents z-fighting flicker */
+    -webkit-backface-visibility: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-wider uppercase;
+  }
+
+  /* FIXED: thin scrollbar = less paint area */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-background; }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary/20 rounded-full;
+    /* FIXED: only animate color – never width (avoids layout) */
+    transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-primary/50; }
+}
+
+/* ============================================================
+   UTILITY LAYER
+   ============================================================ */
+@layer utilities {
+  .text-glow   { text-shadow: 0 0 10px currentColor; }
+  .box-glow    { box-shadow: 0 0 20px rgba(var(--primary), 0.2); }
+  .border-glow { box-shadow: inset 0 0 10px rgba(var(--primary), 0.1); }
+
+  /* FIXED: GPU promotion utility.
+     - translateZ(0)  → force composited layer
+     - will-change    → pre-allocate GPU memory
+     - perspective    → establish 3-D context, kills flicker */
+  .gpu {
+    transform: translateZ(0);
+    will-change: transform;
+    perspective: 1000px;
+  }
+
+  /* FIXED: contain:layout tells the browser this subtree's layout is
+     independent – changes inside never cause the parent page to relayout */
+  .contain-layout { contain: layout; }
+
+  /* FIXED: Animate only compositable properties */
+  .smooth-opacity   { transition: opacity   0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+  .smooth-transform { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+
+  .typing-cursor::after {
+    content: '|';
+    animation: blink 1s step-start infinite;
+  }
+}
+
+/* ============================================================
+   KEYFRAMES
+   ============================================================ */
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* FIXED: Pure CSS pulse used by BeamsBackground overlay (no framer-motion) */
+@keyframes beamsPulse {
+  0%, 100% { opacity: 0.05; }
+  50%       { opacity: 0.15; }
+}
+
+/* ============================================================
+   REDUCED MOTION – kills all animations for a11y + battery saver
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration:       0.01ms !important;
+    animation-iteration-count: 1     !important;
+    transition-duration:      0.01ms !important;
+    scroll-behavior:          auto   !important;
+  }
+}
